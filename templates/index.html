@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>王英舒的网页待办清单</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .add-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .add-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .add-form button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .add-form button:hover {
+            background: #0056b3;
+        }
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+        .task-list li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task-content {
+            flex: 1;
+        }
+        .task-content.done {
+            text-decoration: line-through;
+            color: #999;
+        }
+        .actions a {
+            margin-left: 10px;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .done-btn {
+            background: #28a745;
+            color: white;
+        }
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 王英舒的待办清单</h1>
+        
+        <form class="add-form" action="/add" method="post">
+            <input type="text" name="task" placeholder="输入新任务..." required>
+            <button type="submit">添加任务</button>
+        </form>
+
+        <ul class="task-list">
+            {% for task in tasks %}
+            <li>
+                <span class="task-content {% if task.done %}done{% endif %}">
+                    {{ task.content }}
+                </span>
+                <span class="actions">
+                    {% if not task.done %}
+                    <a href="/done/{{ loop.index0 }}" class="done-btn">✓ 完成</a>
+                    {% endif %}
+                    <a href="/delete/{{ loop.index0 }}" class="delete-btn">✗ 删除</a>
+                </span>
+            </li>
+            {% else %}
+            <li class="empty">暂无任务，添加一个吧！</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
